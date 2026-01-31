@@ -15,6 +15,14 @@ const setCanvasSize = () => {
     const rect = canvas.getBoundingClientRect();
     canvas.width = rect.width;
     canvas.height = rect.height;
+
+    // Reposition objects to stay within new bounds
+    if (typeof playerPaddle !== 'undefined') {
+        playerPaddle.y = (canvas.height - playerPaddle.height) / 2;
+        computerPaddle.x = canvas.width - 30 - PADDLE_WIDTH;
+        computerPaddle.y = (canvas.height - computerPaddle.height) / 2;
+        ball.reset();
+    }
 };
 setCanvasSize();
 window.addEventListener('resize', setCanvasSize);
@@ -23,9 +31,9 @@ window.addEventListener('resize', setCanvasSize);
 const PADDLE_WIDTH = 12;
 const PADDLE_HEIGHT = 100;
 const BALL_SIZE = 12;
-const PADDLE_SPEED = 10.9;
-const INITIAL_BALL_SPEED = 9.1;
-const MAX_BALL_SPEED = 21.8;
+const PADDLE_SPEED = 8.0;
+const INITIAL_BALL_SPEED = 6.0;
+const MAX_BALL_SPEED = 16.0;
 const WINNING_SCORE = 11;
 
 // ===== Color Palette =====
@@ -128,7 +136,7 @@ class Ball {
         this.size = BALL_SIZE;
         this.reset();
         this.particles = [];
-        this.speedIncrease = 0.45;
+        this.speedIncrease = 0.25;
         this.image = new Image();
         this.image.src = 'sombrero_ball.png';
         this.imageLoaded = false;
@@ -378,7 +386,7 @@ canvas.addEventListener('touchmove', (e) => {
     const rect = canvas.getBoundingClientRect();
     const scaleY = canvas.height / rect.height;
     touchY = (touch.clientY - rect.top) * scaleY;
-    
+
     // Move paddle directly based on touch
     playerPaddle.y = touchY - playerPaddle.height / 2;
 }, { passive: false });
@@ -447,7 +455,7 @@ function updatePlayerPaddle() {
         }
     } else {
         // Paddle position is updated directly in touchmove
-        playerPaddle.dy = 0; 
+        playerPaddle.dy = 0;
     }
 }
 

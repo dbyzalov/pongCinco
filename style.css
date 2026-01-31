@@ -767,23 +767,23 @@ footer {
 }
 
 /* ===== Responsive Design ===== */
-@media (max-width: 768px) {
+@media (max-width: 932px) {
     .container {
         padding: var(--spacing-xs);
     }
 
     .title {
-        font-size: clamp(2rem, 12vw, 3.5rem);
+        font-size: clamp(1.8rem, 10vw, 3rem);
     }
 
     #pong-canvas {
         height: 60vh;
-        max-height: 450px;
+        max-height: 400px;
     }
 
     .score,
     .score-label {
-        font-size: 1.8rem;
+        font-size: 1.5rem;
     }
 
     .score-board {
@@ -792,12 +792,98 @@ footer {
     }
 
     .decorative-banner {
-        font-size: 1.5rem;
+        font-size: 1.2rem;
         gap: var(--spacing-xs);
     }
 
     .controls-info {
-        font-size: 0.85rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* Landscape Optimization */
+@media (orientation: landscape) and (max-height: 500px) {
+    body {
+        align-items: flex-start;
+        padding: var(--spacing-xs) 0;
+    }
+
+    .container {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        grid-template-areas:
+            "header game"
+            "footer game";
+        gap: var(--spacing-sm);
+        padding: 0 var(--spacing-sm);
+    }
+
+    header {
+        grid-area: header;
+        margin-bottom: 0;
+        text-align: left;
+    }
+
+    .flag-container {
+        justify-content: flex-start;
+        gap: var(--spacing-sm);
+    }
+
+    .flag {
+        width: 40px;
+    }
+
+    .title {
+        font-size: 1.8rem;
+    }
+
+    .subtitle {
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+    }
+
+    .game-container {
+        grid-area: game;
+        padding: var(--spacing-sm);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    #pong-canvas {
+        height: 65vh;
+    }
+
+    .score-board {
+        margin-bottom: var(--spacing-xs);
+    }
+
+    .score,
+    .score-label {
+        font-size: 1.2rem;
+    }
+
+    .game-status {
+        position: fixed;
+        bottom: 10px;
+        left: 10px;
+        width: 180px;
+        padding: var(--spacing-xs);
+        margin-top: 0;
+        z-index: 10;
+    }
+
+    .game-status p {
+        font-size: 0.9rem;
+    }
+
+    footer {
+        grid-area: footer;
+        margin-top: 0;
+    }
+
+    .decorative-banner {
+        font-size: 1.2rem;
     }
 }
 
