@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Play a festive Cinco de Mayo themed Pong game - Human vs Computer">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>¡Pong de Mayo! - Festive Pong Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="papel-picado-bg"></div>
+
+    <div class="container">
+        <header>
+            <div class="flag-container">
+                <img src="mexican_flag.png" alt="Mexican Flag" class="flag">
+                <h1 class="title">¡Pong de Mayo!</h1>
+                <img src="mexican_flag.png" alt="Mexican Flag" class="flag">
+            </div>
+            <p class="subtitle">用乒乓球庆祝</p>
+        </header>
+
+        <div class="game-container">
+            <div class="score-board">
+                <div class="player-score">
+                    <span class="score" id="player-score">0</span>
+                    <span class="score-label">你</span>
+                </div>
+                <div class="divider">•</div>
+                <div class="computer-score">
+                    <span class="score-label">电脑</span>
+                    <span class="score" id="computer-score">0</span>
+                </div>
+            </div>
+
+            <canvas id="pong-canvas"></canvas>
+
+            <div class="controls-info">
+                <p>🎮 滑动手指移动球拍 • 点击屏幕开始/暂停</p>
+            </div>
+        </div>
+
+        <div class="game-status" id="game-status">
+            <p>点击屏幕开始</p>
+        </div>
+
+        <footer>
+            <div class="decorative-banner">
+                <span class="banner-item">🌮</span>
+                <span class="banner-item">🎉</span>
+                <span class="banner-item">🎊</span>
+                <span class="banner-item">🌮</span>
+                <span class="banner-item">🎉</span>
+                <span class="banner-item">🎊</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>

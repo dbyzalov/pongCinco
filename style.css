@@ -1,0 +1,816 @@
+/* ===== CSS Variables & Design System ===== */
+:root {
+    /* Cinco de Mayo Color Palette - Mexican Flag inspired */
+    --color-green: #006847;
+    --color-white: #FFFFFF;
+    --color-red: #CE1126;
+    --color-gold: #FFD700;
+
+    /* Vibrant accent colors */
+    --color-pink: #FF69B4;
+    --color-orange: #FF6B35;
+    --color-yellow: #FFC700;
+    --color-turquoise: #00D4AA;
+    --color-purple: #9B59B6;
+    --color-lime: #00FF88;
+    --color-magenta: #FF1493;
+
+    /* Dark background */
+    --color-bg-dark: #1a1a2e;
+    --color-bg-medium: #16213e;
+    --color-bg-light: #0f3460;
+
+    /* Typography */
+    --font-display: 'Rye', cursive;
+    --font-body: 'Montserrat', sans-serif;
+
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+
+    /* Border radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+
+    /* Shadows */
+    --shadow-glow: 0 0 20px rgba(255, 215, 0, 0.5);
+    --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== Global Styles ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: var(--font-body);
+    background: linear-gradient(135deg, var(--color-bg-dark) 0%, var(--color-bg-medium) 50%, var(--color-bg-light) 100%);
+    color: var(--color-white);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    position: relative;
+    animation: backgroundShift 20s ease infinite;
+}
+
+@keyframes backgroundShift {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* ===== Papel Picado Background ===== */
+.papel-picado-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+        repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(206, 17, 38, 0.05) 35px, rgba(206, 17, 38, 0.05) 70px),
+        repeating-linear-gradient(-45deg, transparent, transparent 35px, rgba(0, 104, 71, 0.05) 35px, rgba(0, 104, 71, 0.05) 70px);
+    pointer-events: none;
+    z-index: 0;
+    animation: patternMove 30s linear infinite;
+}
+
+@keyframes patternMove {
+    from {
+        background-position: 0 0, 0 0;
+    }
+
+    to {
+        background-position: 100px 100px, -100px -100px;
+    }
+}
+
+.papel-picado-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 150px;
+    background: linear-gradient(90deg,
+            var(--color-green) 0%,
+            var(--color-green) 10%,
+            var(--color-red) 10%,
+            var(--color-red) 20%,
+            var(--color-yellow) 20%,
+            var(--color-yellow) 30%,
+            var(--color-pink) 30%,
+            var(--color-pink) 40%,
+            var(--color-turquoise) 40%,
+            var(--color-turquoise) 50%,
+            var(--color-orange) 50%,
+            var(--color-orange) 60%,
+            var(--color-purple) 60%,
+            var(--color-purple) 70%,
+            var(--color-green) 70%,
+            var(--color-green) 80%,
+            var(--color-red) 80%,
+            var(--color-red) 90%,
+            var(--color-yellow) 90%,
+            var(--color-yellow) 100%);
+    opacity: 0.15;
+    animation: rainbowSlide 15s linear infinite;
+    filter: blur(2px);
+}
+
+@keyframes rainbowSlide {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(1000px);
+    }
+}
+
+.papel-picado-bg::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 150px;
+    background: linear-gradient(90deg,
+            var(--color-pink) 0%,
+            var(--color-pink) 10%,
+            var(--color-turquoise) 10%,
+            var(--color-turquoise) 20%,
+            var(--color-orange) 20%,
+            var(--color-orange) 30%,
+            var(--color-purple) 30%,
+            var(--color-purple) 40%,
+            var(--color-green) 40%,
+            var(--color-green) 50%,
+            var(--color-red) 50%,
+            var(--color-red) 60%,
+            var(--color-yellow) 60%,
+            var(--color-yellow) 70%,
+            var(--color-pink) 70%,
+            var(--color-pink) 80%,
+            var(--color-turquoise) 80%,
+            var(--color-turquoise) 90%,
+            var(--color-orange) 90%,
+            var(--color-orange) 100%);
+    opacity: 0.15;
+    animation: rainbowSlideReverse 15s linear infinite;
+    filter: blur(2px);
+}
+
+@keyframes rainbowSlideReverse {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-1000px);
+    }
+}
+
+/* ===== Floating Decorations ===== */
+body::before {
+    content: '🎉';
+    position: fixed;
+    font-size: 3rem;
+    top: 10%;
+    left: 5%;
+    animation: float 6s ease-in-out infinite, rotate 4s linear infinite;
+    z-index: 0;
+    opacity: 0.4;
+}
+
+body::after {
+    content: '🌮';
+    position: fixed;
+    font-size: 3rem;
+    top: 20%;
+    right: 5%;
+    animation: float 7s ease-in-out infinite reverse, rotate 5s linear infinite reverse;
+    z-index: 0;
+    opacity: 0.4;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-30px);
+    }
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ===== Container ===== */
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    width: 100%;
+    padding: var(--spacing-lg);
+}
+
+/* ===== Header ===== */
+header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+    animation: fadeInDown 0.8s ease-out;
+}
+
+.flag-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-sm);
+}
+
+.flag {
+    width: 80px;
+    height: auto;
+    animation: flagWave 2s ease-in-out infinite;
+    display: inline-block;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+.flag:first-child {
+    animation-delay: 0s;
+}
+
+.flag:last-child {
+    animation-delay: 1s;
+}
+
+@keyframes flagWave {
+
+    0%,
+    100% {
+        transform: rotate(-5deg) scale(1);
+    }
+
+    25% {
+        transform: rotate(5deg) scale(1.1);
+    }
+
+    50% {
+        transform: rotate(-5deg) scale(1);
+    }
+
+    75% {
+        transform: rotate(5deg) scale(1.05);
+    }
+}
+
+.title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    background: linear-gradient(45deg,
+            var(--color-red) 0%,
+            var(--color-orange) 15%,
+            var(--color-yellow) 30%,
+            var(--color-green) 45%,
+            var(--color-turquoise) 60%,
+            var(--color-pink) 75%,
+            var(--color-purple) 90%,
+            var(--color-red) 100%);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: var(--spacing-xs);
+    animation: rainbowText 4s ease infinite, glow 2s ease-in-out infinite alternate, titleBounce 0.6s ease-in-out;
+    filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6));
+}
+
+@keyframes rainbowText {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes titleBounce {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+@keyframes glow {
+    from {
+        filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6));
+    }
+
+    to {
+        filter: drop-shadow(0 0 30px rgba(255, 100, 200, 0.9));
+    }
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    background: linear-gradient(90deg, var(--color-gold), var(--color-orange), var(--color-gold));
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: shimmer 3s ease infinite;
+}
+
+@keyframes shimmer {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* ===== Game Container ===== */
+.game-container {
+    background: rgba(22, 33, 62, 0.7);
+    backdrop-filter: blur(15px);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.4),
+        0 0 0 3px rgba(255, 215, 0, 0.3),
+        0 0 40px rgba(255, 100, 200, 0.3);
+    border: 3px solid transparent;
+    background-clip: padding-box;
+    animation: fadeIn 1s ease-out, containerPulse 3s ease-in-out infinite;
+    position: relative;
+}
+
+.game-container::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    background: linear-gradient(45deg,
+            var(--color-red),
+            var(--color-orange),
+            var(--color-yellow),
+            var(--color-green),
+            var(--color-turquoise),
+            var(--color-pink),
+            var(--color-purple),
+            var(--color-red));
+    background-size: 400% 400%;
+    border-radius: var(--radius-lg);
+    z-index: -1;
+    animation: rainbowBorder 6s ease infinite;
+}
+
+@keyframes rainbowBorder {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes containerPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.01);
+    }
+}
+
+/* ===== Score Board ===== */
+.score-board {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+    padding: var(--spacing-xs) var(--spacing-md);
+    background: linear-gradient(135deg,
+            rgba(0, 104, 71, 0.3),
+            rgba(206, 17, 38, 0.3),
+            rgba(255, 199, 0, 0.2));
+    background-size: 200% 200%;
+    border-radius: var(--radius-md);
+    border: 3px solid rgba(255, 215, 0, 0.5);
+    animation: scoreboardGlow 4s ease infinite;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+@keyframes scoreboardGlow {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+    }
+
+    50% {
+        background-position: 100% 50%;
+        box-shadow: 0 0 40px rgba(255, 100, 200, 0.5);
+    }
+}
+
+.player-score,
+.computer-score {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.score-label {
+    font-size: 2.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-gold);
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    font-family: var(--font-body);
+}
+
+.score {
+    font-size: 3.5rem;
+    font-weight: 700;
+    font-family: var(--font-display);
+    background: linear-gradient(135deg, var(--color-yellow), var(--color-gold), var(--color-orange));
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: scoreShine 2s ease infinite;
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.7));
+}
+
+@keyframes scoreShine {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.divider {
+    font-size: 2rem;
+    color: var(--color-gold);
+    opacity: 0.7;
+    animation: dividerPulse 2s ease-in-out infinite;
+}
+
+@keyframes dividerPulse {
+
+    0%,
+    100% {
+        opacity: 0.7;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* ===== Canvas ===== */
+#pong-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    touch-action: none;
+    margin: 0 auto;
+    background: linear-gradient(135deg,
+            rgba(15, 52, 96, 0.9),
+            rgba(26, 26, 46, 0.9),
+            rgba(15, 52, 96, 0.9));
+    background-size: 200% 200%;
+    border-radius: var(--radius-md);
+    border: 4px solid var(--color-turquoise);
+    box-shadow:
+        0 0 30px rgba(0, 212, 170, 0.5),
+        0 0 60px rgba(255, 100, 200, 0.3),
+        inset 0 0 80px rgba(0, 0, 0, 0.3);
+    cursor: none;
+    animation: canvasGlow 5s ease infinite;
+}
+
+@keyframes canvasGlow {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+        box-shadow:
+            0 0 30px rgba(0, 212, 170, 0.5),
+            0 0 60px rgba(255, 100, 200, 0.3),
+            inset 0 0 80px rgba(0, 0, 0, 0.3);
+    }
+
+    50% {
+        background-position: 100% 50%;
+        box-shadow:
+            0 0 40px rgba(255, 100, 200, 0.6),
+            0 0 80px rgba(0, 212, 170, 0.4),
+            inset 0 0 100px rgba(0, 0, 0, 0.4);
+    }
+}
+
+/* ===== Controls Info ===== */
+.controls-info {
+    text-align: center;
+    margin-top: var(--spacing-md);
+    color: var(--color-turquoise);
+    font-size: 0.95rem;
+    animation: controlsPulse 3s ease-in-out infinite;
+}
+
+@keyframes controlsPulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.controls-info kbd {
+    display: inline-block;
+    padding: 0.3rem 0.6rem;
+    background: rgba(0, 212, 170, 0.3);
+    border: 2px solid var(--color-turquoise);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-weight: 600;
+    margin: 0 0.2rem;
+    box-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.2),
+        0 0 10px rgba(0, 212, 170, 0.3);
+    transition: all 0.3s ease;
+}
+
+.controls-info kbd:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.3),
+        0 0 20px rgba(0, 212, 170, 0.6);
+}
+
+/* ===== Game Status ===== */
+.game-status {
+    text-align: center;
+    margin-top: var(--spacing-lg);
+    padding: var(--spacing-md);
+    background: linear-gradient(135deg,
+            rgba(255, 215, 0, 0.15),
+            rgba(255, 100, 200, 0.15));
+    background-size: 200% 200%;
+    border-radius: var(--radius-md);
+    border: 3px dashed var(--color-gold);
+    animation: statusPulse 2s ease-in-out infinite;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.game-status p {
+    font-size: 1.2rem;
+    background: linear-gradient(90deg, var(--color-yellow), var(--color-orange), var(--color-yellow));
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: statusShimmer 3s ease infinite;
+    font-weight: 600;
+}
+
+@keyframes statusShimmer {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.game-status strong {
+    color: var(--color-gold);
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+@keyframes statusPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        background-position: 0% 50%;
+        border-color: var(--color-gold);
+    }
+
+    50% {
+        transform: scale(1.03);
+        background-position: 100% 50%;
+        border-color: var(--color-pink);
+    }
+}
+
+/* ===== Footer ===== */
+footer {
+    margin-top: var(--spacing-xl);
+}
+
+.decorative-banner {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    font-size: 2.5rem;
+    animation: fadeIn 1.2s ease-out;
+}
+
+.banner-item {
+    display: inline-block;
+    animation: bannerBounce 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+    transition: all 0.3s ease;
+}
+
+.banner-item:hover {
+    transform: scale(1.5) rotate(360deg);
+    filter: drop-shadow(0 0 20px rgba(255, 100, 200, 0.8));
+}
+
+.banner-item:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.banner-item:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.banner-item:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.banner-item:nth-child(4) {
+    animation-delay: 0.6s;
+}
+
+.banner-item:nth-child(5) {
+    animation-delay: 0.8s;
+}
+
+.banner-item:nth-child(6) {
+    animation-delay: 1s;
+}
+
+@keyframes bannerBounce {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+    25% {
+        transform: translateY(-15px) scale(1.1) rotate(10deg);
+    }
+
+    75% {
+        transform: translateY(-5px) scale(0.95) rotate(-10deg);
+    }
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+    .container {
+        padding: var(--spacing-xs);
+    }
+
+    .title {
+        font-size: clamp(2rem, 12vw, 3.5rem);
+    }
+
+    #pong-canvas {
+        height: 60vh;
+        max-height: 450px;
+    }
+
+    .score,
+    .score-label {
+        font-size: 1.8rem;
+    }
+
+    .score-board {
+        padding: var(--spacing-xs);
+        gap: var(--spacing-sm);
+    }
+
+    .decorative-banner {
+        font-size: 1.5rem;
+        gap: var(--spacing-xs);
+    }
+
+    .controls-info {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-height: 600px) {
+    header {
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .title {
+        font-size: 2.5rem;
+    }
+
+    #pong-canvas {
+        height: 50vh;
+    }
+}
